@@ -44,8 +44,25 @@ p, li { color: var(--muted) }
 .hero p:not(.eyebrow), .lead, .members > div:first-child p:not(.eyebrow) { font-size: clamp(1.05rem, 1.5vw, 1.23rem); max-width: 72ch }
 .hero p a { text-decoration: underline; text-underline-offset: 3px }
 .hero p a:hover { color: var(--ink) }
-.areas { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 20px 0 0; padding: 0 }
-.areas li { background: #eff8ff; color: #39226f; padding: 6px 12px; border-radius: 18px; font-size: .9rem; font-weight: 600 }
+.areas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px 16px;
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 18px 0;
+  border-block: 1px solid var(--line);
+}
+.areas li { display: grid; grid-template-columns: 2ch 1fr; gap: 20px; align-items: baseline; font-size: 1rem; font-weight: 550; letter-spacing: -.025em }
+.areas b {
+  width: fit-content;
+  font-family: monospace;
+  color: var(--purple);
+  font-size: 1.34em;
+  font-weight: 850;
+  line-height: 1;
+  background: linear-gradient(transparent 73%, var(--sky) 73%);
+}
 .actions { flex-wrap: wrap; margin-top: 32px; row-gap: 14px }
 .trace {
   min-width: 0;
@@ -141,6 +158,14 @@ footer div { gap: 20px; flex-wrap: wrap }
     .topics article, .paper, .members { animation: arrive auto ease-out backwards; animation-timeline: view(); animation-range: entry 0% cover 16% }
   }
   .hero > * { animation: arrive .65s ease-out }
+  .areas b { animation: spell .5s ease-out .35s backwards }
+  .areas li:nth-child(2) b { animation-delay: .55s }
+  .areas li:nth-child(3) b { animation-delay: .75s }
+  @keyframes spell {
+    from { color: var(--ink); transform: translateY(0) }
+    55% { transform: translateY(-5px) }
+    to { transform: translateY(0) }
+  }
   @keyframes flow { to { stroke-dashoffset: -28 } }
   @keyframes arrive { from { opacity: 0; transform: translateY(18px) } }
 }
