@@ -3,8 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PRAISE Group · Computer Science and Engineering · IIT Kanpur</title>
-  <meta name="description" content="Explore PRAISE research at IIT Kanpur in programming languages, formal methods, artificial intelligence and software engineering. Find papers, tools and student resources.">
+  <title>PRAISE Group | Program Analysis and AI Research at IIT Kanpur</title>
+  <meta name="description" content="Dr. Subhajit Roy leads the PRAISE Group at IIT Kanpur CSE. We study programming languages, formal methods, artificial intelligence and software engineering.">
+  <link rel="icon" href="icon-32.png" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="canonical" href="./">
+  <meta name="theme-color" content="#0c0b12">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PRAISE Group">
+  <meta property="og:title" content="PRAISE Group | Program Analysis and AI Research at IIT Kanpur">
+  <meta property="og:description" content="Dr. Subhajit Roy leads the PRAISE Group at IIT Kanpur CSE. We study programming languages, formal methods, artificial intelligence and software engineering.">
+  <meta property="og:url" content="./">
+  <meta property="og:image" content="./social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PRAISE Group at IIT Kanpur — Everything is a program">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="./social.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "PRAISE Group | Program Analysis and AI Research at IIT Kanpur",
+  "mainEntity": {
+    "@type": "ResearchOrganization",
+    "name": "PRAISE Group",
+    "parentOrganization": {
+      "@type": "CollegeOrUniversity",
+      "name": "Indian Institute of Technology Kanpur"
+    },
+    "sameAs": [
+      "https://github.com/PRAISE-group"
+    ],
+    "knowsAbout": [
+      "Programming languages",
+      "Formal methods",
+      "Artificial intelligence",
+      "Software engineering"
+    ],
+    "member": {
+      "@type": "Person",
+      "name": "Dr. Subhajit Roy",
+      "url": "https://www.iitk.ac.in/dr-subhajit-roy",
+      "jobTitle": "PRAISE Group Lead"
+    }
+  },
+  "mentions": [
+    {
+      "@type": "ScholarlyArticle",
+      "name": "An Integrated Program Analysis Framework for Graduate Courses in Programming Languages and Software Engineering",
+      "url": "https://doi.org/10.1109/ASE56229.2023.00101"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Symbolic Execution for Randomized Programs",
+      "url": "https://doi.org/10.1145/3563344"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Almost Correct Invariants: Synthesizing Inductive Invariants by Fuzzing Proofs",
+      "url": "https://doi.org/10.1145/3533767.3534381"
+    }
+  ]
+}
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body id="top">
@@ -27,9 +90,15 @@
   <main id="main">
     <section class="wrap hero">
       <div>
-        <p class="eyebrow">CSE &nbsp; / &nbsp; IIT Kanpur</p>
+        <p class="eyebrow">PRAISE Group &nbsp; / &nbsp; IIT Kanpur</p>
         <h1>Everything is<br> a <em>program.</em></h1>
-        <p>From a routing table to a neural network, we study how programs behave, why they fail and what we can prove about them.</p>
+        <p><a href="https://www.iitk.ac.in/dr-subhajit-roy">Dr. Subhajit Roy</a> leads the PRAISE Group in the Department of Computer Science and Engineering at IIT Kanpur.</p>
+        <ul class="areas" aria-label="Research areas">
+          <li>Programming languages</li>
+          <li>Formal methods</li>
+          <li>Artificial intelligence</li>
+          <li>Software engineering</li>
+        </ul>
         <div class="actions">
           <a class="button" href="#research">Explore research ↓</a>
           <a href="#back">Member resources →</a>
@@ -37,8 +106,9 @@
       </div>
       <fieldset class="trace">
         <legend class="sr">Choose an input to trace the program</legend>
-        <div class="caption">Execution trace <span>01 / Testing</span></div>
-        <svg viewBox="0 0 420 258" role="img" aria-label="If x is negative, negate it. Otherwise keep x. Test whether the result is positive.">
+        <div class="caption">Interactive trace <span>Testing</span></div>
+        <h2>Can you break the assertion?</h2>
+        <svg viewBox="0 0 420 258" role="img" aria-label="If x is negative, negate it. Otherwise keep x. Compare the result with zero using the selected assertion.">
           <g fill="none" stroke="#625a76" stroke-width="2">
             <path class="left" d="M210 55V70H91V192H210V208"/>
             <path class="right" d="M210 55V70H329V192H210V208"/>
@@ -52,19 +122,24 @@
           <g text-anchor="middle" font-family="monospace" font-size="17" fill="white">
             <text x="210" y="39">x &lt; 0 ?</text>
             <text x="91" y="136">y = −x</text><text x="329" y="136">y = x</text>
-            <text x="210" y="235">assert y &gt; 0</text>
+            <text class="strict" x="210" y="235">assert y &gt; 0</text>
+            <text class="inclusive" x="210" y="235">assert y ≥ 0</text>
             <g font-size="13" fill="#b6dfff"><text x="63" y="92">yes</text><text x="355" y="92">no</text></g>
           </g>
         </svg>
+        <div class="controls">
         <div class="inputs">
           Try x =
           <label><input name="x" type="radio" value="-3" checked><span>−3</span></label>
           <label><input name="x" type="radio" value="0"><span>0</span></label>
           <label><input name="x" type="radio" value="3"><span>3</span></label>
         </div>
+        <label class="fix"><input type="checkbox"><span>Use y ≥ 0</span></label>
+        </div>
         <div class="result" aria-live="polite">
           <p class="pass">Pass · y = 3, so the assertion holds.</p>
-          <p class="fail">Counterexample · y = 0. Try y ≥ 0 instead.</p>
+          <p class="fail">Counterexample · Zero is not positive. Try y ≥ 0.</p>
+          <p class="fixed">Pass · The new assertion includes zero.</p>
         </div>
       </fieldset>
     </section>
@@ -72,19 +147,36 @@
       <div class="wrap">
         <p class="eyebrow">Our research</p>
         <h2>What can we learn from a program?</h2>
-        <p class="lead">PRAISE brings together programming languages, formal methods, artificial intelligence and software engineering. We combine mathematical logic, automata and compiler design with machine learning and statistics to build algorithms and automated tools.</p>
+        <p class="lead">From routing tables to neural networks, we study how programs behave, why they fail and what we can prove about them. We combine mathematical logic, automata and compiler design with machine learning and statistics to build algorithms and automated tools.</p>
         <div class="topics">
           <article>
+            <svg viewBox="0 0 280 90" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 45H60L107 14H176L222 45H268M60 45l47 31h69l46-31"/>
+              <circle cx="12" cy="45" r="6"/><circle cx="268" cy="45" r="6"/>
+              <rect x="107" y="4" width="69" height="20" rx="10"/>
+              <rect x="107" y="66" width="69" height="20" rx="10" fill="currentColor"/>
+            </svg>
             <small>01 / Understand</small>
             <h3>What does it do?</h3>
             <p><b>Analysis</b> finds properties of code and models. <b>Profiling</b> measures how often they hold. <b>Interpretability</b> asks what drives a model’s decision.</p>
           </article>
           <article>
+            <svg viewBox="0 0 280 90" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 45H272" stroke-dasharray="5 6"/>
+              <path d="M140 4 177 17v24q0 28-37 45-37-17-37-45V17Z" fill="#6029ce"/>
+              <path d="m124 42 11 11 23-24" stroke-width="5"/>
+              <circle cx="34" cy="45" r="6"/><circle cx="246" cy="45" r="6"/>
+            </svg>
             <small>02 / Check</small>
             <h3>Can we trust it?</h3>
             <p><b>Verification</b> asks whether a program meets its specification. <b>Testing</b> looks for inputs that break it. <b>Robustness</b> asks how much a small change can affect the result.</p>
           </article>
           <article>
+            <svg viewBox="0 0 280 90" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 75h57V52h66V30h72V10h60" stroke-dasharray="4 6"/>
+              <path d="M12 75Q112 75 135 45T267 10" stroke-width="4"/>
+              <circle cx="12" cy="75" r="6"/><circle cx="135" cy="45" r="7" fill="currentColor"/><circle cx="267" cy="10" r="6"/>
+            </svg>
             <small>03 / Build</small>
             <h3>Can we improve it?</h3>
             <p><b>Debugging</b> isolates the cause of a failure. <b>Optimization</b> makes a program faster. <b>Synthesis</b> generates a program from a description of its task.</p>
@@ -97,17 +189,26 @@
       <h2>Papers &amp; tools</h2>
       <article class="paper">
         <small>ASE 2023</small>
-        <h3><a href="https://doi.org/10.1109/ASE56229.2023.00101">An Integrated Program Analysis Framework for Graduate Courses in Programming Languages and Software Engineering ↗</a></h3>
+        <div>
+          <h3><a href="https://doi.org/10.1109/ASE56229.2023.00101">An Integrated Program Analysis Framework for Graduate Courses in Programming Languages and Software Engineering ↗</a></h3>
+          <p>Students can implement different analyses in Chiron and compare what each reveals about the same program.</p>
+        </div>
         <a href="https://github.com/PRAISE-group/Chiron-Framework">Chiron ↗</a>
       </article>
       <article class="paper">
         <small>OOPSLA 2022</small>
-        <h3><a href="https://doi.org/10.1145/3563344">Symbolic Execution for Randomized Programs ↗</a></h3>
+        <div>
+          <h3><a href="https://doi.org/10.1145/3563344">Symbolic Execution for Randomized Programs ↗</a></h3>
+          <p>Plinko explores how random choices affect execution paths and the probability of different outcomes.</p>
+        </div>
         <a href="https://github.com/praise106-research/Plinko-KLEE-Clang">Plinko ↗</a>
       </article>
       <article class="paper">
         <small>ISSTA 2022</small>
-        <h3><a href="https://doi.org/10.1145/3533767.3534381">Almost Correct Invariants: Synthesizing Inductive Invariants by Fuzzing Proofs ↗</a></h3>
+        <div>
+          <h3><a href="https://doi.org/10.1145/3533767.3534381">Almost Correct Invariants: Synthesizing Inductive Invariants by Fuzzing Proofs ↗</a></h3>
+          <p>Achar uses failed proof attempts to refine candidate loop invariants.</p>
+        </div>
         <a href="https://github.com/praise106-research/Achar-Tool">Achar ↗</a>
       </article>
     </section>
@@ -116,6 +217,11 @@
         <p class="eyebrow">For group members</p>
         <h2>Lab handbook</h2>
         <p>Find meeting times, share progress and get set up for research at IIT Kanpur.</p>
+        <div class="shortcuts">
+          <a href="#meeting">Meeting calendar ↓</a>
+          <a href="#updates">Weekly updates ↓</a>
+          <a href="#qrcodes">Teams QR code ↓</a>
+        </div>
       </div>
       <div>
         <details id="meeting">
@@ -185,6 +291,9 @@
         resource.scrollIntoView();
       }
     }
+    document.querySelector('.shortcuts').addEventListener('click', event => {
+      if (event.target.hash === location.hash) openResource();
+    });
     window.addEventListener('hashchange', openResource);
     openResource();
   </script>
